@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Emission Calculator{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4 text-center">CO₂ Emission Calculator</h2>
+
+    {% if result %}
+    <div class="alert alert-info mt-4 text-center">
+        <h5>Predicted Emissions:</h5>
+        <p><strong>{{ result.kt|floatformat:2 }} kt CO₂-eq</strong></p>
+        <p><strong>{{ result.mt|floatformat:3 }} Mt CO₂-eq</strong></p>
+    </div>
+    {% endif %}
+
+    <form method="POST" action="{% url 'predict' %}" class="card p-4 shadow-sm rounded-4">
+        {% csrf_token %}
+        <div class="row">
+            {% for feature, value in defaults.items %}
+            <div class="col-md-6 mb-3">
+                <label class="form-label fw-semibold" for="{{ feature }}">{{ feature|title }}</label>
+                <input
+                    type="number"
+                    step="any"
+                    class="form-control"
+                    id="{{ feature }}"
+                    name="{{ feature }}"
+                    value="{{ value }}"
+                    required
+                />
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-3">
+            <button type="submit" class="btn btn-primary px-5 py-2 rounded-3">
+                Calculate Emissions
+            </button>
+        </div>
+    </form>
+
+    <div id="map-container" style="width:100%; height:50px; margin-top:40px;"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script>
+    const map = L.map('map-container').setView([51.505, -0.09], 13);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    L.marker([51.505, -0.09], {
+        icon: L.AwesomeMarkers.icon({
+            icon: 'fas fa-smog',
+            markerColor: 'blue',
+            prefix: 'fa'
+        })
+    }).addTo(map);
+</script>
+{% endblock %}

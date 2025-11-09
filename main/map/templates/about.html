@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="page-title">About the Project</h1>
+
+    <div class="section">
+        <h2>Overview</h2>
+        <p>This project provides an interactive tool for visualizing and predicting energy-related greenhouse gas emissions across countries. It combines data from multiple sources, applies robust data processing and machine learning, and delivers dynamic insights through an interactive web application.</p>
+        <ul>
+            <li>Collect and merge energy, emissions, and socio-economic data from multiple sources.</li>
+            <li>Preprocess data for 2015–2024, including feature selection and missing value imputation.</li>
+            <li>Train a Random Forest model to predict country-level energy-related GHG emissions.</li>
+            <li>Enable scenario analysis with “what-if” sliders to adjust key features without retraining.</li>
+            <li>Forecast emissions for 2023–2024 (or beyond) using rolling and expanding time splits.</li>
+            <li>Visualize results on an interactive map with country-level and per-capita layers.</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Data Sources</h2>
+        <ul>
+            <li><strong>OWID Energy Data</strong> (CSV)</li>
+            <li><strong>EDGAR Energy-Sector Totals</strong> (Excel)</li>
+            <li><strong>PIP Socio-Economic Data</strong> (CSV)</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Data Preparation</h2>
+        <p>Using <strong>pandas</strong> and <strong>numpy</strong>, we:</p>
+        <ul>
+            <li>Join datasets on <code>iso_code</code>, <code>country</code>, and <code>year</code>.</li>
+            <li>Filter for years 2015–2024.</li>
+            <li>Select main energy-related features.</li>
+            <li>Impute missing values hierarchically: country forward/backward fill → region/continent median → country median → global median.</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Modeling</h2>
+        <p>Using <strong>scikit-learn</strong>:</p>
+        <ul>
+            <li>Train a <strong>RandomForestRegressor</strong> on the merged panel dataset.</li>
+            <li>Target variable: <code>target_energy_ghg</code>.</li>
+            <li>Save trained models and pipelines with <strong>joblib</strong>.</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Scenario & Forecasting</h2>
+        <ul>
+            <li><strong>Scenario Analysis:</strong> “What-if” sliders allow dynamic adjustment of features and immediate re-prediction without retraining.</li>
+            <li><strong>Panel Forecasting:</strong> Rolling or expanding time-split forecasts for each country (2023–2024 or future years).</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Geospatial Visualization</h2>
+        <ul>
+            <li><strong>GeoPandas:</strong> Join country geometries with metrics.</li>
+            <li><strong>Folium + Leaflet:</strong> Render interactive choropleth and per-capita layers.</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Web Application</h2>
+        <ul>
+            <li>API endpoints for predictions.</li>
+            <li>Forms for user input.</li>
+            <li>Map page that displays Folium-rendered interactive maps.</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Key Tools & Their Roles</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Tool</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>pandas / numpy</td>
+                    <td>ETL, feature engineering, missing value imputation</td>
+                </tr>
+                <tr>
+                    <td>scikit-learn</td>
+                    <td>Model training, pipelines, metrics, grouped validation</td>
+                </tr>
+                <tr>
+                    <td>joblib</td>
+                    <td>Save/load trained models and pipelines</td>
+                </tr>
+                <tr>
+                    <td>GeoPandas</td>
+                    <td>Spatial joins for country shapes and metrics</td>
+                </tr>
+                <tr>
+                    <td>Folium + Leaflet</td>
+                    <td>Interactive map visualization</td>
+                </tr>
+                <tr>
+                    <td>Django</td>
+                    <td>Web app framework, serving forms, API, and maps</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    .container {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        width: 100%;
+        background-color: #f4f7fb;
+        padding: 20px;
+    }
+
+    .page-title {
+        font-size: 2em;
+        margin-bottom: 20px;
+        color: #333;
+        text-align: center;
+        width: 100%;
+    }
+
+    .section {
+        background: #fff;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        width: 100%;
+    }
+
+    .section h2 {
+        color: #2c3e50;
+        margin-top: 0;
+    }
+
+    ul {
+        margin-left: 20px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    table, th, td {
+        border: 1px solid #ccc;
+    }
+
+    th, td {
+        padding: 10px;
+        text-align: left;
+    }
+
+    th {
+        background-color: #2c3e50;
+        color: white;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,20 @@
+{
+  "gdp": 92752457728.0,
+  "population": 6953369.5,
+  "coal_consumption": 28.614,
+  "gas_consumption": 167.548,
+  "oil_consumption": 169.5025,
+  "biofuel_consumption": 0.064,
+  "electricity_generation": 10.77,
+  "primary_energy_consumption": 52.753,
+  "coal_electricity": 0.0,
+  "oil_electricity": 0.56,
+  "hydro_electricity": 0.75,
+  "low_carbon_electricity": 1.805,
+  "other_renewable_electricity": 0.03,
+  "renewables_electricity": 1.75,
+  "nuclear_electricity": 0.0,
+  "wind_electricity": 0.01,
+  "gas_electricity": 0.455,
+  "solar_electricity": 0.05
+}
